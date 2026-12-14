@@ -1,0 +1,11 @@
+# Dataset besar jangan di-commit ke Git
+data/*.csv
+data/*.json
+data/*.parquet
+data/*.jsonl
+!data/sample_events.jsonl
+
+# Output lokal & temporary
+*.log
+__pycache__/
+.DS_Store
