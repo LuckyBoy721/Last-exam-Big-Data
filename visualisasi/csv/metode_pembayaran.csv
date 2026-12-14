@@ -1,0 +1,5 @@
+metode_pembayaran,jumlah_transaksi,total_pendapatan,rata_rata_tip
+Credit Card,2273570,6.38905689E7,4.16
+Cash,417806,9984177.62,0.0
+Dispute,22607,568628.45,0.0
+No Charge,9805,220215.88,0.01
