@@ -1,0 +1,11 @@
+# Override khusus Raspberry Pi (ARM64 + qemu-user-static)
+# agar image apache/hadoop:3.4.2 (amd64) tidak gagal di sudo setuid.
+services:
+  namenode:
+    user: root
+  datanode:
+    user: root
+  resourcemanager:
+    user: root
+  nodemanager:
+    user: root

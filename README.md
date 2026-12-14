@@ -17,7 +17,15 @@ proyek-uas/
 ## Persiapan Khusus Raspberry Pi (16 GB)
 1. Pastikan OS 64-bit (`uname -m` menghasilkan `aarch64`).
 2. Jika memakai **Raspberry Pi 5** dengan Raspberry Pi OS, tambahkan `kernel=kernel8.img` di `/boot/firmware/config.txt` lalu reboot agar memory page size menjadi **4 KB** (mencegah error jemalloc pada Cassandra).
-3. Disarankan menggunakan SSD (NVMe/USB 3.0) dan pendingin aktif.
+3. Karena image resmi `apache/hadoop:3.4.2` hanya tersedia untuk `amd64`, instal `qemu-user-static` di Raspberry Pi:
+   ```bash
+   sudo apt-get update && sudo apt-get install -y qemu-user-static
+   ```
+4. Jalankan klaster di Raspberry Pi menggunakan override `docker-compose.rpi.yml`:
+   ```bash
+   docker compose -f docker-compose.yml -f docker-compose.rpi.yml up -d
+   ```
+5. Disarankan menggunakan SSD (NVMe/USB 3.0) dan pendingin aktif.
 
 ## Cara Menjalankan
 
